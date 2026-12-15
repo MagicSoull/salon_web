@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
-import { getServiceCategories, getSiteSettings } from "../lib/site-content";
+import { getServiceCategories, getSiteSettings } from "../../../lib/site-content";
 
 export default async function Header() {
   const [settings, categories] = await Promise.all([getSiteSettings(), getServiceCategories()]);

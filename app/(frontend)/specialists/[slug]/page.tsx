@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Header from "../../../components/Header";
-import Footer from "../../../components/Footer";
-import ClinicPhoneLink from "../../../components/ClinicPhoneLink";
+import Header from "../../../components/layout/header/Header";
+import Footer from "../../../components/layout/footer/Footer";
+import ClinicPhoneLink from "../../../components/shared/contact/ClinicPhoneLink";
 import { getPageCopy, getSpecialist } from "../../../lib/site-content";
-import "../../../components/editorial.css";
+import "../../../components/shared/editorial/editorial.css";
 import "../../services/[category]/service-detail.css";
 
 type Props = { params: Promise<{ slug: string }> };

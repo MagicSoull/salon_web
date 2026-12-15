@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { getSiteSettings } from "../lib/site-content";
+import { getSiteSettings } from "../../../lib/site-content";
 
 export default async function ClinicPhoneLink({ children, className, label }: { children: ReactNode; className?: string; label?: string }) {
   const settings = await getSiteSettings();

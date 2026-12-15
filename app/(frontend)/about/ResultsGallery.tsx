@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import Carousel from "../../components/shared/carousel/Carousel";
 import type { ContentResult } from "../../lib/site-content";
 
 export default function ResultsGallery({ results }: { results: ContentResult[] }) {

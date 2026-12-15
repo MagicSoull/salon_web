@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Header from "../../components/Header";
-import Footer from "../../components/Footer";
+import Header from "../../components/layout/header/Header";
+import Footer from "../../components/layout/footer/Footer";
 import { getDocuments, getPageCopy, mediaUrl } from "../../lib/site-content";
-import "../../components/editorial.css";
+import "../../components/shared/editorial/editorial.css";
 
 export const metadata: Metadata = { title: "Документы — Арт-Медика" };
 export const dynamic = "force-dynamic";

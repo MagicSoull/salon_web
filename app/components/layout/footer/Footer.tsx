@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getServiceCategories, getSiteSettings } from "../lib/site-content";
+import { getServiceCategories, getSiteSettings } from "../../../lib/site-content";
 
 const clinicLinks = [
   "О клинике",

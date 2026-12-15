@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Header from "../../components/Header";
-import Footer from "../../components/Footer";
+import Header from "../../components/layout/header/Header";
+import Footer from "../../components/layout/footer/Footer";
 import ProjectCards from "./ProjectCards";
 import { getPageCopy, getProjects } from "../../lib/site-content";
 import "./projects.css";

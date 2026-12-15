@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { getHomePage, mediaUrl } from "../lib/site-content";
-import ClinicPhoneLink from "./ClinicPhoneLink";
+import { getHomePage, mediaUrl } from "../../../lib/site-content";
+import ClinicPhoneLink from "../../shared/contact/ClinicPhoneLink";
 
 export default function Hero({ content }: { content: Awaited<ReturnType<typeof getHomePage>> }) {
   const statistics = content.statistics ?? [];

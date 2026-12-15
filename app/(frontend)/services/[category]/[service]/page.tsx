@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Header from "../../../../components/Header";
-import Footer from "../../../../components/Footer";
-import ClinicPhoneLink from "../../../../components/ClinicPhoneLink";
+import Header from "../../../../components/layout/header/Header";
+import Footer from "../../../../components/layout/footer/Footer";
+import ClinicPhoneLink from "../../../../components/shared/contact/ClinicPhoneLink";
 import { getPageCopy, getServiceCategory } from "../../../../lib/site-content";
 import "../service-detail.css";
 

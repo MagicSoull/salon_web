@@ -1,14 +1,18 @@
 import Image from "next/image";
-import { getHomePage, mediaUrl } from "../lib/site-content";
+import Link from "next/link";
+import { getHomePage, mediaUrl } from "../../../lib/site-content";
 
 export default function SurgeryHighlight({ content }: { content: Awaited<ReturnType<typeof getHomePage>> }) {
   const facts = content.facts ?? [];
   return (
     <section className="surgery-highlight" aria-labelledby="surgery-heading">
       <div className="surgery-highlight-inner">
-        <h2 id="surgery-heading">
-          {content.surgeryTitle?.split("\n").map((line, index) => <span key={index}>{line}</span>)}
-        </h2>
+        <div className="surgery-highlight-intro">
+          <Link className="surgery-highlight-label" href="/about">
+            О клинике <Image src="/offers/title-arrow.svg" alt="" width={50} height={50} />
+          </Link>
+          <h2 id="surgery-heading">{content.surgeryTitle?.replace(/\s+/g, " ")}</h2>
+        </div>
 
         <div className="surgery-highlight-grid">
           <div className="surgery-photo">

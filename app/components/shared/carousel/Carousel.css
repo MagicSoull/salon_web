@@ -1,0 +1,46 @@
+.carousel-track {
+  position: relative;
+  display: flex;
+  width: 100%;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.carousel-slide { min-width: 0; flex: 0 0 100%; scroll-snap-align: start; }
+.carousel-slide > * { width: 100%; }
+.carousel-track .specialist-card { display: block; }
+.carousel-track.result-row .carousel-slide,
+.carousel-track.about-gallery-grid .carousel-slide { flex-basis: calc((100% - 40px) / 3); }
+.carousel-track.specialist-row .carousel-slide { flex-basis: calc((100% - 60px) / 4); }
+.carousel-track.review-grid .carousel-slide { flex-basis: calc((100% - 20px) / 2); }
+.carousel-track.project-row .carousel-slide { flex-basis: calc(25% - 15px); }
+.carousel-track.project-row .carousel-slide:has(.project-card-featured) { flex-basis: calc(50% - 10px); }
+.carousel-track .project-card { height: 557px; }
+.carousel-track .about-gallery-image { display: block; }
+
+@media (max-width: 1100px) {
+  .carousel-track.result-row .carousel-slide,
+  .carousel-track.specialist-row .carousel-slide,
+  .carousel-track.project-row .carousel-slide,
+  .carousel-track.project-row .carousel-slide:has(.project-card-featured) { flex-basis: calc((100% - 20px) / 2); }
+}
+
+@media (max-width: 720px) {
+  .carousel-track { gap: 12px; margin-right: 0; padding-right: 0; }
+  .carousel-track.result-row .carousel-slide,
+  .carousel-track.specialist-row .carousel-slide,
+  .carousel-track.project-row .carousel-slide,
+  .carousel-track.project-row .carousel-slide:has(.project-card-featured),
+  .carousel-track.review-grid .carousel-slide { flex-basis: 85%; }
+  .carousel-track.about-gallery-grid .carousel-slide { flex-basis: 80%; }
+  .carousel-track .project-card { height: 500px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track { scroll-behavior: auto; }
+}

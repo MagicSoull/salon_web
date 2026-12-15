@@ -10,6 +10,7 @@
 .filter-tab { flex: 0 0 auto; padding: 12px 24px; border: 0; border-radius: 6px; background: #f4f7ff; color: #212529; cursor: pointer; font: 400 18px/26px var(--sans); transition: background .2s ease, color .2s ease; }
 .filter-tab.is-active { background: #37241b; color: #fff; font-weight: 500; }
 .showcase-cards { display: grid; gap: 20px; }
+.showcase-cards, .project-row, .review-grid { position: relative; overflow: clip; isolation: isolate; }
 .result-row { grid-template-columns: repeat(3, 1fr); }
 .result-card { position: relative; height: 373px; overflow: hidden; border-radius: 20px; background: #e8e8e8; }
 .result-card img { object-fit: cover; filter: blur(16px); transform: scale(1.05); }

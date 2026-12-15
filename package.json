@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@2gis/mapgl": "^1.80.0",
+    "@fontsource-variable/onest": "^5.3.2",
     "@payloadcms/db-postgres": "^3.94.1",
     "@payloadcms/next": "^3.94.1",
     "@payloadcms/richtext-lexical": "^3.94.1",

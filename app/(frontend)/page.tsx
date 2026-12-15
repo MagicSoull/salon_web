@@ -12,7 +12,7 @@ export default async function Home() {
     getHomePage(), getServiceCategories(), getSpecialists(), getProjects(), getResults("home"), getReviews(),
   ]);
   return (
-    <main id="top">
+    <main id="top" className="home-page">
       <Header />
       <Hero content={content} />
       <Services categories={categories} intro={content.servicesIntro || ""} />

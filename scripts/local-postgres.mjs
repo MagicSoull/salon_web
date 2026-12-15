@@ -61,7 +61,7 @@ async function main() {
     if (crypto.createHash('sha512').update(archive).digest('base64') !== integrity) throw Error('Контрольная сумма PostgreSQL не совпала')
     const file = path.join(dir, 'postgres.tgz')
     fs.writeFileSync(file, archive)
-    run('tar.exe', ['-xzf', file, '-C', dir], dir)
+    run('tar.exe', ['-xzf', 'postgres.tgz'], dir)
     fs.unlinkSync(file)
   }
   if (!fs.existsSync(path.join(data, 'PG_VERSION'))) {

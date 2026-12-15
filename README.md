@@ -1,51 +1,16 @@
-# Арт-Медика
-
-## Контент из Git
-
-В `content/content.sql` хранится снимок редакционного контента, а в `storage/media` и `storage/documents` лежат загруженные файлы. Учётные записи и секреты в снимок не входят.
-
-После настройки `.env.local` и PostgreSQL команда `npm run dev` автоматически заполнит пустую базу. Если в базе уже есть контент, снимок будет пропущен. Для ручного восстановления доступна команда `npm run content:restore`.
-
-Чтобы обновить снимок после правок в Payload, выполните `npm run content:export` и добавьте изменения `content` и `storage` в Git. Экспорт и восстановление требуют доступа к PostgreSQL. Для восстановления нужен пользователь с правом менять `session_replication_role`.
-
-При запуске на новой машине создайте администратора в `/admin`. Для production сначала примените миграции и выполните `npm run content:restore` с настроенным `DATABASE_URL`.
-
-Сайт на Next.js. Содержимое страниц хранится в PostgreSQL и редактируется через Payload CMS. Повторяющиеся записи связаны между собой: направления → услуги, специалисты → направления, акции → услуги, проекты → направления, новости → проекты и направления.
-
-## Локальный запуск
-
-Требуются Node.js 24.22.3 (или другая версия из `engines`), npm и Docker Desktop. Создайте `.env.local` по образцу `.env.example`: задайте длинные случайные `PAYLOAD_SECRET` и `POSTGRES_PASSWORD`, впишите тот же пароль в `DATABASE_URL`. Для карты контактов нужен `NEXT_PUBLIC_2GIS_MAP_KEY`.
-
-```bash
-npm ci
-docker compose --env-file .env.local up -d postgres
-npm run dev
-```
-
-Откройте [сайт](http://localhost:3000), [FAQ](http://localhost:3000/faq), [новости](http://localhost:3000/news) и [админку](http://localhost:3000/admin). При первом входе в новую базу создайте администратора со своей почтой и паролем. PostgreSQL хранит данные в постоянном Docker-томе.
-
-Чтобы заполнить новую базу первоначальными FAQ и новостями, запустите сервер с переменной `SEED_DEMO_CONTENT=true`. Это также загрузит их изображения. На Windows PowerShell:
-
 ```powershell
-$env:SEED_DEMO_CONTENT='true'
+git clone https://github.com/MagicSoull/salon_web.git
+Set-Location salon_web
+npm ci
+createdb -U postgres salon
+$dbPassword = Read-Host 'Пароль PostgreSQL для postgres'
+$encodedPassword = [Uri]::EscapeDataString($dbPassword)
+$payloadSecret = [Guid]::NewGuid().ToString('N') + [Guid]::NewGuid().ToString('N')
+@(
+  "PAYLOAD_SECRET=$payloadSecret"
+  "DATABASE_URL=postgresql://postgres:${encodedPassword}@127.0.0.1:5432/salon"
+  'NEXT_PUBLIC_2GIS_MAP_KEY='
+) | Set-Content -Encoding utf8 .env.local
+Remove-Variable dbPassword, encodedPassword, payloadSecret
 npm run dev
 ```
-
-После этого уберите переменную и один раз запустите `node --env-file=.env.local scripts/seed-content.mjs`. Скрипт переносит текущие направления, услуги, специалистов, проекты, акции, результаты, отзывы, прайс, контакты, тексты страниц и изображения из `public`. Повторный запуск сохраняет существующие правки редактора; исходные файлы в `app/data` и скрипте нужны только для первоначального заполнения.
-
-В админке доступны коллекции контента и общие настройки трёх страниц: главной, «О клинике» и контактов. При редактировании связанной записи изменение появляется во всех местах её показа. Публичные FAQ и новости показывают только опубликованные записи. Создание и редактирование доступны администраторам.
-
-В поле изображения можно загрузить новый файл или выбрать запись из медиатеки. Payload сохраняет оригинал и уменьшенные варианты в `storage/media`; Next.js оптимизирует их при выдаче сайту. Для документов предусмотрены записи и загрузка PDF/изображений в `storage/documents`. При размещении подключите эти каталоги к постоянному диску и включите их в резервные копии вместе с PostgreSQL.
-
-## Проверка
-
-```bash
-npm run lint
-npm run build
-```
-
-Для проверки связи между Payload и публичными страницами при запущенном сервере: `node --env-file=.env.local scripts/verify-payload.mjs` и `node --env-file=.env.local scripts/verify-content.mjs`. Скрипты временно меняют записи, проверяют страницы и возвращают исходные значения.
-
-## Размещение
-
-На хостинге потребуется PostgreSQL, постоянное хранилище `storage/media` и `storage/documents`, резервное копирование базы и файлов, а также почтовый адаптер для писем администраторам. Схема находится в `migrations`; для новой production-базы выполните `npx payload migrate` с заданным `DATABASE_URL` до запуска приложения, затем однократно заполните контент. Локально Payload синхронизирует схему в режиме разработки. Онлайн-запись остаётся отдельным сервисом и в эту CMS не входит.

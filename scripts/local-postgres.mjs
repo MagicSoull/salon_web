@@ -1,9 +1,18 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { parseEnv } from 'node:util'
 import { spawnSync } from 'node:child_process'
 import pg from 'pg'
+
+const [major, minor, patch] = process.versions.node.split('.').map(Number)
+const supported = (major === 22 && (minor > 23 || (minor === 23 && patch >= 5))) ||
+  (major === 24 && (minor > 22 || (minor === 22 && patch >= 3))) ||
+  (major === 26 && (minor > 13 || (minor === 13 && patch >= 1))) || major > 26
+if (!supported) {
+  console.error(`Node.js ${process.versions.node} не поддерживается. Установите Node.js 22.23.5+ (ветка 22) или 24.22.3+ (ветка 24).`)
+  process.exit(1)
+}
+const { parseEnv } = await import('node:util')
 
 const root = process.cwd()
 const envFile = path.join(root, '.env.local')
